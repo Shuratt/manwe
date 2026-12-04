@@ -26,7 +26,25 @@
 
 ---
 
-## Requisiti di Setup (macOS)
+## Setup Automatico (Consigliato — macOS)
+
+Lo script unico [`scripts/setup.sh`](scripts/setup.sh) verifica e installa automaticamente tutte le dipendenze (`cmake`, `node`, `rustup` + toolchain `stable`, pacchetti `npm`), esegue i test Rust/frontend e avvia l'applicazione al termine:
+
+```bash
+git clone git@github.com:Shuratt/manwe.git
+cd manwe
+./scripts/setup.sh
+```
+
+Per eseguire il setup completo e le verifiche senza avviare la finestra Tauri (utile in CI o terminal-only):
+
+```bash
+./scripts/setup.sh --no-launch
+```
+
+---
+
+## Requisiti di Setup Manuale (macOS)
 
 1. **Xcode Command Line Tools:**
    ```bash
