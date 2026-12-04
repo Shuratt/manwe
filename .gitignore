@@ -1,0 +1,49 @@
+# Rust / Cargo
+/target/
+**/target/
+Cargo.lock
+
+# Node / Frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.svelte-kit/
+.vite/
+
+# Tauri build artifacts
+apps/manwe-app/src-tauri/gen/
+*.app
+*.dmg
+*.apk
+*.aab
+
+# AI Model Weights & Checkpoints (NEVER commit)
+*.gguf
+*.onnx
+*.onnx.data
+*.safetensors
+*.pt
+*.pth
+*.bin
+models/
+weights/
+
+# Audio Cache & Generated Audiobooks
+*.wav
+*.pcm
+*.aac
+*.m4a
+*.m4b
+*.mp3
+cache/
+audio_cache/
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+.env
+.env.*
