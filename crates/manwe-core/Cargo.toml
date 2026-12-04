@@ -7,7 +7,7 @@ description = "Cross-platform offline audiobook core for Manwe (Apache-2.0)"
 
 [dependencies]
 serde.workspace = true
-serde_json.workspace = true
 thiserror.workspace = true
-tokio.workspace = true
-async-trait.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
