@@ -5,9 +5,31 @@ edition.workspace = true
 license.workspace = true
 description = "Cross-platform offline audiobook core for Manwe (Apache-2.0)"
 
-[dependencies]
-serde.workspace = true
-thiserror.workspace = true
+[features]
+default = ["llama", "onnx"]
+llama = ["dep:llama-cpp-2"]
+onnx = ["dep:ort"]
 
-[dev-dependencies]
+[dependencies]
+async-trait = "0.1"
+cfb = "0.11"
+encoding_rs = "0.8"
+lopdf = "0.35"
+ort = { version = "2.0.0-rc.15", optional = true }
+pulldown-cmark = "0.13"
+quick-xml = "0.37"
+serde.workspace = true
 serde_json.workspace = true
+soundkit-aac = "0.14"
+thiserror.workspace = true
+tokio = { version = "1", features = ["sync", "rt-multi-thread", "macros", "fs", "io-util"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+llama-cpp-2 = { version = "0.1", optional = true, features = ["metal"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+llama-cpp-2 = { version = "0.1", optional = true, features = ["vulkan"] }
+
+[target.'cfg(not(any(target_os = "macos", target_os = "android")))'.dependencies]
+llama-cpp-2 = { version = "0.1", optional = true }
